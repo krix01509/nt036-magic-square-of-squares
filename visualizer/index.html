@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le mystère du carré magique de carrés — NT-036</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-stage">Aller au contenu principal</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.92"/>
+            <rect x="10.5" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.65"/>
+            <rect x="19" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.92"/>
+            <rect x="2" y="10.5" width="7" height="7" rx="1.5" stroke="#C2410C" stroke-width="1.8" stroke-dasharray="2 1.5"/>
+            <rect x="10.5" y="10.5" width="7" height="7" rx="1.5" fill="#B45309"/>
+            <rect x="19" y="10.5" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.92"/>
+            <rect x="2" y="19" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.92"/>
+            <rect x="10.5" y="19" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.65"/>
+            <rect x="19" y="19" width="7" height="7" rx="1.5" stroke="#C2410C" stroke-width="1.8" stroke-dasharray="2 1.5"/>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-title">Le carré magique de carrés</span>
+          <span class="brand-sub">Énigme ouverte NT-036 · Visite interactive</span>
+        </div>
+      </div>
+
+      <nav class="chapter-nav" role="tablist" aria-label="Chapitres de l'exploration">
+        <button class="chapter-tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-chapter="1">
+          <span class="tab-num">1</span><span class="tab-text">L'énigme</span>
+        </button>
+        <button class="chapter-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-chapter="2">
+          <span class="tab-num">2</span><span class="tab-text">La balance</span>
+        </button>
+        <button class="chapter-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-chapter="3">
+          <span class="tab-num">3</span><span class="tab-text">Record 1999</span>
+        </button>
+        <button class="chapter-tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-chapter="4">
+          <span class="tab-num">4</span><span class="tab-text">Les tamis</span>
+        </button>
+        <button class="chapter-tab" role="tab" id="tab-5" aria-selected="false" aria-controls="panel-5" data-chapter="5">
+          <span class="tab-num">5</span><span class="tab-text">Nos preuves</span>
+        </button>
+      </nav>
+
+      <div class="story-controls">
+        <button type="button" id="story-toggle" class="btn-story" aria-pressed="false">
+          <svg class="icon-play" viewBox="0 0 18 18" width="15" height="15" aria-hidden="true">
+            <path d="M5 3.5L14.5 9L5 14.5V3.5Z" fill="currentColor"/>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 18 18" width="15" height="15" aria-hidden="true" hidden>
+            <rect x="4" y="3.5" width="3.5" height="11" rx="1" fill="currentColor"/>
+            <rect x="10.5" y="3.5" width="3.5" height="11" rx="1" fill="currentColor"/>
+          </svg>
+          <span id="story-toggle-label">Mode histoire</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="story-banner" id="story-banner" hidden aria-live="polite">
+      <div class="story-progress-track" aria-hidden="true">
+        <div class="story-progress-fill" id="story-progress-fill"></div>
+      </div>
+      <div class="story-banner-inner">
+        <button type="button" class="story-step-btn" id="story-prev" aria-label="Étape précédente">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true">
+            <path d="M11.5 4L6.5 9L11.5 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </button>
+        <p class="story-caption" id="story-caption"></p>
+        <span class="story-counter" id="story-counter">1 / 10</span>
+        <button type="button" class="story-step-btn" id="story-next" aria-label="Étape suivante">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true">
+            <path d="M6.5 4L11.5 9L6.5 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </button>
+        <button type="button" class="story-close-btn" id="story-stop" aria-label="Quitter le mode histoire">
+          <svg viewBox="0 0 18 18" width="15" height="15" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-stage" class="stage">
+    <!-- CHAPITRE 1 : L'ÉNIGME -->
+    <section class="chapter-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" data-chapter="1">
+      <div class="split-layout">
+        <div class="visual-surface">
+          <div class="preset-bar" role="group" aria-label="Exemples de grilles" id="ch1-presets"></div>
+          <div class="grid-arena" id="ch1-arena"></div>
+          <div class="scoreboard" id="ch1-scoreboard" aria-live="polite"></div>
+        </div>
+
+        <aside class="story-rail">
+          <h1>Neuf carrés parfaits, une seule somme</h1>
+          <p class="lead">
+            Le but paraît tout simple : remplir une grille 3×3 avec 9 nombres qui sont des
+            <strong>carrés parfaits</strong> (comme 4 = 2×2 ou 9 = 3×3), tous différents, de
+            sorte que les 3 lignes, les 3 colonnes et les 2 diagonales donnent exactement le même total.
+          </p>
+          <div class="callout-card" id="ch1-callout"></div>
+          <div class="legend-row">
+            <span class="legend-item">
+              <span class="swatch swatch-sq" aria-hidden="true">
+                <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 6.2L4.8 9L10 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Carré parfait
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-miss" aria-hidden="true">
+                <svg viewBox="0 0 12 12" width="10" height="10"><path d="M3 3L9 9M9 3L3 9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              </span>
+              Pas un carré (ou doublon)
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-gold" aria-hidden="true"></span>
+              Case centrale
+            </span>
+          </div>
+          <p class="hint-text">
+            Astuce : passez la souris sur une bulle de somme autour de la grille pour illuminer les 3 cases qu'elle additionne.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 2 : LA BALANCE & LE CERCLE -->
+    <section class="chapter-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" data-chapter="2" hidden>
+      <div class="split-layout split-wide">
+        <div class="visual-surface">
+          <div class="sub-header-row">
+            <h2>La balançoire autour du centre E</h2>
+            <div class="pair-buttons" id="ch2-pair-buttons" role="group" aria-label="Choisir une paire opposée"></div>
+          </div>
+          <div class="balance-wrap">
+            <div class="mini-scheme" id="ch2-mini-scheme" aria-label="Schéma des 4 paires opposées"></div>
+            <div class="beam-wrap" id="ch2-beam-wrap"></div>
+          </div>
+
+          <hr class="hairline">
+
+          <div class="sub-header-row">
+            <h2>Les paires qui tombent juste sur le cercle</h2>
+            <div class="center-pills" id="ch2-center-pills" role="group" aria-label="Choisir la base centrale e"></div>
+          </div>
+          <div class="circle-stage">
+            <div class="canvas-frame canvas-square">
+              <canvas id="ch2-circle-canvas" aria-label="Arc de cercle montrant les paires d'entiers vérifiant a au carré plus b au carré égale deux e au carré"></canvas>
+            </div>
+            <div class="circle-list" id="ch2-circle-list"></div>
+          </div>
+        </div>
+
+        <aside class="story-rail">
+          <h1>Pourquoi tout tourne autour du milieu</h1>
+          <p class="lead">
+            Dans n'importe quel carré magique 3×3, chaque paire de cases opposées forme une
+            <strong>balançoire en équilibre</strong> : quand l'une descend d'un certain écart,
+            l'autre monte exactement du même écart.
+          </p>
+          <div class="callout-card" id="ch2-pair-detail"></div>
+          <div class="callout-card callout-subtle" id="ch2-center-detail"></div>
+          <p class="hint-text">
+            Pour que les deux bouts de la balançoire soient des carrés (a² et b²) centrés sur e²,
+            le couple (a, b) doit être un point entier sur le cercle <strong>a² + b² = 2e²</strong>.
+            Il faut <strong>4 paires</strong> dont les écarts vérifient : les deux derniers sont la
+            somme et la différence des deux premiers.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 3 : LE RECORD DE 1999 & LE PRESQUE-RÉUSSI -->
+    <section class="chapter-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" data-chapter="3" hidden>
+      <div class="split-layout">
+        <div class="visual-surface">
+          <div class="sub-header-row">
+            <h2>Le record de Bremner (1999) — cliquez sur une case</h2>
+          </div>
+          <div class="ch3-grid-wrap" id="ch3-grid-wrap"></div>
+
+          <hr class="hairline">
+
+          <div class="tile-zoom" id="ch3-tile-zoom" aria-live="polite"></div>
+        </div>
+
+        <aside class="story-rail">
+          <h1>Deux cases trop près du but</h1>
+          <p class="lead">
+            Depuis 1999, personne n'a trouvé mieux que ce carré à <strong>7 carrés parfaits sur 9</strong>.
+            Ses 8 sommes donnent toutes exactement <strong>541 875</strong>. Cliquez sur les deux cases
+            orange pour voir de combien elles ratent la perfection.
+          </p>
+          <div class="silhouettes-section">
+            <h2 class="small-section-title">Toutes les familles de « presque carrés »</h2>
+            <div class="silhouettes-grid" id="ch3-silhouettes"></div>
+            <div class="callout-card callout-subtle" id="ch3-silhouette-detail"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 4 : LES TAMIS MAGIQUES -->
+    <section class="chapter-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" data-chapter="4" hidden>
+      <div class="split-layout split-stacked-mobile">
+        <div class="visual-surface">
+          <div class="sub-header-row">
+            <div>
+              <h2>Tamis 1 — Les 12 verrous pour 8 carrés (centre raté)</h2>
+              <p class="sub-caption">
+                10 000 vrais candidats impairs non carrés (facteurs premiers ≡ 1 mod 4).
+                Même si la case du milieu n'est pas un carré, elle doit <strong>sembler en être un</strong>
+                pour les restes de 12 petits nombres premiers.
+              </p>
+            </div>
+            <div class="cascade-actions">
+              <button type="button" class="btn-primary" id="ch4-cascade-btn">Tester un par un</button>
+              <button type="button" class="btn-secondary" id="ch4-reset-locks">Tout rouvrir</button>
+            </div>
+          </div>
+
+          <div class="locks-grid" id="ch4-locks" role="group" aria-label="Verrous de division pour le centre non carré"></div>
+
+          <div class="sieve-visual">
+            <div class="canvas-frame canvas-sieve">
+              <canvas id="ch4-sieve-canvas" aria-label="Matrice de 10 000 candidats réels montrant ceux qui survivent aux verrous"></canvas>
+            </div>
+            <div class="sieve-stats">
+              <div class="stat-big" id="ch4-survivors-count">10 000</div>
+              <div class="stat-label" id="ch4-survivors-label">candidats survivants sur 10 000</div>
+              <div class="zero-bar-track" aria-hidden="true">
+                <div class="zero-bar-fill" id="ch4-survivors-bar"></div>
+              </div>
+              <p class="sieve-note" id="ch4-lock-note">
+                Activez un verrou ou lancez « Tester un par un » pour voir le tri en direct.
+              </p>
+            </div>
+          </div>
+
+          <hr class="hairline">
+
+          <div class="sub-header-row">
+            <div>
+              <h2>Tamis 2 — L'entonnoir sur 3 nombres premiers (p × q × r)</h2>
+              <p class="sub-caption">
+                En combinant seulement 11 petits nombres premiers (de 7 à 43), moins de
+                <strong>1 triplet sur 338 millions</strong> peut encore passer.
+              </p>
+            </div>
+          </div>
+          <div class="funnel-wrap" id="ch4-funnel"></div>
+        </div>
+
+        <aside class="story-rail">
+          <h1>Comment éliminer sans tout tester</h1>
+          <p class="lead">
+            Avant même de lancer un calcul géant, regarder le <strong>reste d'une division</strong>
+            (comme le dernier chiffre) permet d'écarter presque toutes les fausses pistes d'un coup,
+            sans jamais perdre une vraie solution.
+          </p>
+
+          <div class="tester-card">
+            <h2>Testeur de 3 nombres premiers</h2>
+            <p class="tester-desc">
+              Entrez trois nombres premiers différents qui laissent <strong>1</strong> en les divisant par 4
+              (ex. 5, 17, 29) pour tester la règle exacte modulo 56.
+            </p>
+            <div class="preset-chips" id="ch4-triple-presets"></div>
+            <div class="triple-inputs">
+              <label>p <input type="number" id="triple-p" value="5" min="5" step="4"></label>
+              <label>q <input type="number" id="triple-q" value="17" min="5" step="4"></label>
+              <label>r <input type="number" id="triple-r" value="29" min="5" step="4"></label>
+              <button type="button" class="btn-primary" id="triple-check-btn">Tester</button>
+            </div>
+            <div class="triple-result" id="ch4-triple-result" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPITRE 5 : CE QU'ON A PROUVÉ ET VÉRIFIÉ -->
+    <section class="chapter-panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" data-chapter="5" hidden>
+      <div class="split-layout">
+        <div class="visual-surface">
+          <div class="sub-header-row">
+            <div>
+              <h2>Carte des puissances pour 2 nombres premiers (pᵃ × qᵇ)</h2>
+              <p class="sub-caption">
+                Chaque case correspond à une forme de base centrale (par exemple ligne 4, colonne 3 = p⁴ × q³).
+                Cliquez ou utilisez les flèches pour lire ce qui est prouvé.
+              </p>
+            </div>
+          </div>
+
+          <div class="matrix-legend">
+            <span class="legend-item">
+              <span class="m-chip m-proven" aria-hidden="true">✓</span>
+              Prouvé impossible (29 cases ici)
+            </span>
+            <span class="legend-item">
+              <span class="m-chip m-thm17" aria-hidden="true">◆</span>
+              Règles simples + rareté 0 (71 cases ici · 95 % au total)
+            </span>
+          </div>
+          <p class="sub-caption" style="margin:-4px 0 12px;">
+            Aucune case de ce tableau 10×10 n'échappe aux 9 petits premiers : la toute première exception (les 5 % restants, toujours densité 0 et vérifiés jusqu'à 10³⁶) est <strong>p⁵ × q²⁴</strong> (suivie de <strong>p⁸ × q¹⁵</strong>).
+          </p>
+
+          <div class="matrix-wrap">
+            <div class="proof-matrix" id="ch5-matrix" role="grid" aria-label="Carte 10 par 10 des exposants a et b pour p puissance a fois q puissance b"></div>
+          </div>
+
+          <hr class="hairline">
+
+          <div class="sub-header-row">
+            <div>
+              <h2>Jusqu'où l'ordinateur a-t-il vérifié ?</h2>
+              <p class="sub-caption">
+                Échelle logarithmique (chaque grand cran multiplie la case centrale E par <strong>1 million</strong>, soit 10⁶).
+              </p>
+            </div>
+          </div>
+          <div class="ruler-wrap" id="ch5-ruler"></div>
+
+          <div class="extra-hunts" id="ch5-extra-hunts"></div>
+        </div>
+
+        <aside class="story-rail">
+          <h1>Ce qui est fermé pour de bon</h1>
+          <p class="lead">
+            Le mystère NT-036 n'est pas encore résolu, mais nos preuves et nos programmes rapides
+            ont éliminé des familles entières <strong>jusqu'à l'infini</strong> et fouillé des
+            milliards de combinaisons sans erreur.
+          </p>
+
+          <div class="callout-card" id="ch5-matrix-detail" aria-live="polite"></div>
+
+          <div class="summary-facts">
+            <h2 class="small-section-title">En 4 chiffres vérifiés</h2>
+            <ul class="fact-list">
+              <li><strong>17</strong> théorèmes / filtres vérifiés automatiquement par ordinateur.</li>
+              <li><strong>0</strong> solution à 9 ou 8 carrés jusqu'à <strong>E = 10¹⁸</strong> (et <strong>10³⁶</strong> pour 2 nombres premiers).</li>
+              <li><strong>1 seul</strong> carré primitif à 7 carrés trouvé jusqu'à E = 10¹⁴ (Bremner, 1999).</li>
+              <li><strong>100 %</strong> des tests (vérificateur, 6 moteurs C++ et preuves) repassent en une commande.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Données exactes vérifiées par <code>verify.py</code> et <code>run_full_audit.py</code> —
+      voir <code>FINAL_REPORT.md</code> et <code>RESEARCH_LOG.md</code>.
+    </p>
+    <p class="kbd-hints">
+      Raccourcis clavier :
+      <kbd>1</kbd>–<kbd>5</kbd> chapitres ·
+      <kbd>←</kbd> <kbd>→</kbd> naviguer ·
+      <kbd>Espace</kbd> mode histoire
+    </p>
+  </footer>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/math_engine.js"></script>
+  <script defer src="js/chapters.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
