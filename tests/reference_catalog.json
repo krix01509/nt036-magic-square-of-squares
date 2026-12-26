@@ -1,0 +1,54 @@
+{
+  "7SQ_MISSING_CORNER_AND_KNIGHT_EDGE": [
+    {
+      "e": 425,
+      "E": 180625,
+      "x": 41496,
+      "y": 138600,
+      "square_count": 7,
+      "pattern_class": "7SQ_MISSING_CORNER_AND_KNIGHT_EDGE",
+      "grid": [
+        [
+          139129,
+          83521,
+          319225
+        ],
+        [
+          360721,
+          180625,
+          529
+        ],
+        [
+          42025,
+          277729,
+          222121
+        ]
+      ]
+    },
+    {
+      "e": 425,
+      "E": 180625,
+      "x": 138600,
+      "y": 41496,
+      "square_count": 7,
+      "pattern_class": "7SQ_MISSING_CORNER_AND_KNIGHT_EDGE",
+      "grid": [
+        [
+          42025,
+          277729,
+          222121
+        ],
+        [
+          360721,
+          180625,
+          529
+        ],
+        [
+          139129,
+          83521,
+          319225
+        ]
+      ]
+    }
+  ]
+}

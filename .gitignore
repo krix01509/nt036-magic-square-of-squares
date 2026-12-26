@@ -1,0 +1,19 @@
+# Compiled C++20 search binaries (rebuild with `make`)
+/nt036_engine
+/nt036_engine_v2
+/nt036_3pair_seg
+/nt036_8sq_center
+/nt036_pell_7iv
+/nt036_pell_7iii
+/nt036_ts_7iv
+/nt036_ts_7iv_fast
+/nt036_ts_7v_7vi
+
+# Python cache & temporary files
+__pycache__/
+*.py[cod]
+*.tmp
+.DS_Store
+
+# Intermediate ODT file (source is docs/build_monograph_pdf.py; final artifact is PDF)
+docs/*.odt
